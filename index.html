@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료 보석</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    font-family:sans-serif;
+}
+
+#page1, #page2{
+    text-align:center;
+}
+
+#page2{
+    display:none;
+    font-size:48px;
+    font-weight:bold;
+}
+
+.gem{
+    width:120px;
+    height:120px;
+    background:#2cff73;
+    margin:0 auto 40px auto;
+    clip-path:polygon(
+        50% 0%,
+        90% 25%,
+        90% 75%,
+        50% 100%,
+        10% 75%,
+        10% 25%
+    );
+    border:4px solid #00b84f;
+}
+
+button{
+    font-size:24px;
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#00d060;
+    color:white;
+    font-weight:bold;
+
+    animation: wiggle 0.8s infinite;
+}
+
+@keyframes wiggle{
+    0%{transform:rotate(-10deg);}
+    50%{transform:rotate(10deg);}
+    100%{transform:rotate(-10deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1">
+    <div class="gem"></div>
+    <button onclick="showMessage()">
+        무료 보석을 받으세요!
+    </button>
+</div>
+
+<div id="page2">
+    진짜 되겠냐 ㅂㅅ아
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
